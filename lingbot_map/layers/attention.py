@@ -652,8 +652,8 @@ class SDPAAttention(Attention):
                     kv_cache, global_idx, camera_token_idx, scale_token_idx, num_register_tokens
                 )
 
-                k_cached = kv_cache[f"k_{global_idx}"].clone()
-                v_cached = kv_cache[f"v_{global_idx}"].clone()
+                k_cached = kv_cache[f"k_{global_idx}"]  # patched: no clone
+                v_cached = kv_cache[f"v_{global_idx}"]  # patched: no clone
             else:
                 # NON-KEYFRAME: attend to [cached + current] without storing in cache
                 if kv_cache[f"k_{global_idx}"] is not None:

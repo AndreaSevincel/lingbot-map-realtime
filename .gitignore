@@ -17,3 +17,5 @@ weights/
 **/.DS_Store
 docs/
 
+live_runs/
+*.orig
